@@ -1,1 +1,1669 @@
 
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Official Portfolio and Professional Profile of Agaman Baral">
+    <title>Agaman Baral | Professional Portfolio & Digital Profile</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+
+    <style>
+        /* ==========================================================================
+           1. CSS VARIABLES & THEME CONFIGURATION
+           ========================================================================== */
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --secondary-color: #0f172a;
+            --accent-color: #06b6d4;
+            
+            --bg-body: #ffffff;
+            --bg-alt: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-nav: rgba(255, 255, 255, 0.9);
+            
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-light: #94a3b8;
+            
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            
+            --radius-sm: 0.375rem;
+            --radius-md: 0.75rem;
+            --radius-lg: 1.25rem;
+            --radius-full: 9999px;
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --container-width: 1200px;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #3b82f6;
+            --primary-dark: #60a5fa;
+            --primary-light: #1e293b;
+            --secondary-color: #f8fafc;
+            
+            --bg-body: #0b1120;
+            --bg-alt: #0f172a;
+            --bg-card: #1e293b;
+            --bg-nav: rgba(11, 17, 32, 0.9);
+            
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --text-light: #64748b;
+            
+            --border-color: #334155;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ==========================================================================
+           2. RESET & BASE STYLES
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 6rem 0;
+        }
+
+        .bg-alt {
+            background-color: var(--bg-alt);
+        }
+
+        /* ==========================================================================
+           3. REUSABLE COMPONENTS (BUTTONS, HEADINGS, BADGES)
+           ========================================================================== */
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem auto;
+        }
+
+        .section-subtitle {
+            display: inline-block;
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary-color);
+            background: var(--primary-light);
+            padding: 0.35rem 1rem;
+            border-radius: var(--radius-full);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.39);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           4. NAVIGATION BAR
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle {
+            background: var(--bg-alt);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        /* ==========================================================================
+           5. HERO SECTION
+           ========================================================================== */
+        .hero {
+            padding-top: 11rem;
+            padding-bottom: 7rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary-light);
+            color: var(--primary-color);
+Use code with caution.
+padding: 0.5rem 1rem;
+border-radius: var(--radius-full);
+font-size: 0.875rem;
+font-weight: 600;
+margin-bottom: 1.5rem;
+}
+.status-dot {
+width: 8px;
+height: 8px;
+background: #10b981;
+border-radius: 50%;
+box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+.hero-title {
+font-size: 3.75rem;
+font-weight: 800;
+letter-spacing: -0.02em;
+margin-bottom: 1.5rem;
+}
+.hero-title span {
+background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+.hero-subtitle {
+font-size: 1.25rem;
+color: var(--text-muted);
+margin-bottom: 2.5rem;
+max-width: 600px;
+}
+.hero-cta {
+display: flex;
+flex-wrap: wrap;
+gap: 1rem;
+margin-bottom: 3rem;
+}
+.hero-socials {
+display: flex;
+align-items: center;
+gap: 1.25rem;
+}
+.hero-socials span {
+font-size: 0.875rem;
+font-weight: 600;
+color: var(--text-light);
+text-transform: uppercase;
+letter-spacing: 0.05em;
+}
+.social-link {
+width: 40px;
+height: 40px;
+border-radius: var(--radius-full);
+background: var(--bg-alt);
+border: 1px solid var(--border-color);
+display: flex;
+align-items: center;
+justify-content: center;
+color: var(--text-muted);
+font-size: 1.1rem;
+}
+.social-link:hover {
+background: var(--primary-color);
+color: #ffffff;
+border-color: var(--primary-color);
+transform: translateY(-3px);
+}
+.hero-visual {
+position: relative;
+}
+.profile-card {
+background: var(--bg-card);
+border: 1px solid var(--border-color);
+border-radius: var(--radius-lg);
+padding: 2rem;
+box-shadow: var(--shadow-xl);
+position: relative;
+z-index: 2;
+}
+.profile-avatar {
+width: 100%;
+aspect-ratio: 1 / 1;
+border-radius: var(--radius-md);
+background: linear-gradient(135deg, #1e293b, #334155);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+color: #ffffff;
+margin-bottom: 1.5rem;
+position: relative;
+overflow: hidden;
+}
+.profile-avatar i {
+font-size: 5rem;
+margin-bottom: 1rem;
+color: var(--accent-color);
+}
+.profile-avatar-initials {
+font-size: 4rem;
+font-weight: 800;
+letter-spacing: 0.05em;
+}
+.floating-badge {
+position: absolute;
+background: var(--bg-card);
+border: 1px solid var(--border-color);
+padding: 0.75rem 1.25rem;
+border-radius: var(--radius-md);
+box-shadow: var(--shadow-lg);
+display: flex;
+align-items: center;
+gap: 0.75rem;
+z-index: 3;
+}
+.badge-1 {
+top: -20px;
+right: -20px;
+}
+.badge-2 {
+bottom: 30px;
+left: -30px;
+}
+.badge-icon {
+width: 36px;
+height: 36px;
+border-radius: var(--radius-sm);
+background: var(--primary-light);
+color: var(--primary-color);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.1rem;
+}
+/* ==========================================================================
+6. ABOUT & METRICS SECTION
+========================================================================== */
+.about-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 4rem;
+align-items: center;
+}
+.about-text p {
+color: var(--text-muted);
+margin-bottom: 1.25rem;
+font-size: 1.05rem;
+}
+.info-list {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1.25rem;
+margin-top: 2rem;
+padding-top: 2rem;
+border-top: 1px solid var(--border-color);
+}
+.info-item strong {
+display: block;
+font-size: 0.85rem;
+color: var(--text-light);
+text-transform: uppercase;
+letter-spacing: 0.05em;
+}
+.info-item span {
+font-weight: 600;
+color: var(--text-main);
+}
+.stats-grid {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 1.5rem;
+}
+.stat-card {
+background: var(--bg-card);
+border: 1px solid var(--border-color);
+padding: 2rem;
+border-radius: var(--radius-lg);
+box-shadow: var(--shadow-sm);
+transition: var(--transition);
+}
+.stat-card:hover {
+transform: translateY(-5px);
+box-shadow: var(--shadow-md);
+border-color: var(--primary-color);
+}
+.stat-number {
+font-size: 2.75rem;
+font-weight: 800;
+color: var(--primary-color);
+margin-bottom: 0.5rem;
+}
+.stat-label {
+font-weight: 600;
+color: var(--text-muted);
+}
+/* ==========================================================================
+7. SERVICES / EXPERTISE SECTION
+========================================================================== */
+.services-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 2rem;
+}
+.service-card {
+background: var(--bg-card);
+border: 1px solid var(--border-color);
+border-radius: var(--radius-lg);
+padding: 2.5rem 2rem;
+transition: var(--transition);
+position: relative;
+overflow: hidden;
+}
+.service-card:hover {
+transform: translateY(-8px);
+box-shadow: var(--shadow-lg);
+border-color: var(--primary-color);
+}
+.service-icon {
+width: 56px;
+height: 56px;
+border-radius: var(--radius-md);
+background: var(--primary-light);
+color: var(--primary-color);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.5rem;
+margin-bottom: 1.5rem;
+transition: var(--transition);
+}
+.service-card:hover .service-icon {
+background: var(--primary-color);
+color: #ffffff;
+}
+.service-card h3 {
+font-size: 1.35rem;
+margin-bottom: 1rem;
+}
+.service-card p {
+color: var(--text-muted);
+margin-bottom: 1.5rem;
+}
+.service-tags {
+display: flex;
+flex-wrap: wrap;
+gap: 0.5rem;
+}
+.tag {
+font-size: 0.75rem;
+font-weight: 600;
+padding: 0.25rem 0.75rem;
+border-radius: var(--radius-full);
+background: var(--bg-alt);
+color: var(--text-muted);
+border: 1px solid var(--border-color);
+}
+/* ==========================================================================
+8. SKILLS & COMPETENCIES SECTION
+========================================================================== */
+.skills-container {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 3rem;
+}
+.skill-group {
+background: var(--bg-card);
+border: 1px solid var(--border-color);
+border-radius: var(--radius-lg);
+padding: 2.5rem;
+}
+.skill-group h3 {
+font-size: 1.4rem;
+margin-bottom: 2rem;
+display: flex;
+align-items: center;
+gap: 0.75rem;
+}
+.skill-group h3 i {
+color: var(--primary-color);
+}
+.skill-bar-item {
+margin-bottom: 1.5rem;
+}
+.skill-bar-item:last-child {
+margin-bottom: 0;
+}
+.skill-info {
+display: flex;
+justify-content: space-between;
+font-weight: 600;
+margin-bottom: 0.5rem;
+}
+.progress-track {
+width: 100%;
+height: 10px;
+background: var(--bg-alt);
+border-radius: var(--radius-full);
+overflow: hidden;
+}
+.progress-fill {
+height: 100%;
+background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+border-radius: var(--radius-full);
+transition: width 1s ease-in-out;
+}
+/* ==========================================================================
+9. EXPERIENCE & EDUCATION TIMELINE
+========================================================================== */
+.timeline-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 3rem;
+}
+.timeline-column h3 {
+font-size: 1.5rem;
+margin-bottom: 2rem;
+display: flex;
+align-items: center;
+gap: 0.75rem;
+}
+.timeline-list {
+border-left: 2px solid var(--border-color);
+padding-left: 2rem;
+margin-left: 0.75rem;
+}
+.timeline-item {
+position: relative;
+margin-bottom: 2.5rem;
+background: var(--bg-card);
+border: 1px solid var(--border-color);
+padding: 1.75rem;
+border-radius: var(--radius-md);
+box-shadow: var(--shadow-sm);
+}
+.timeline-item:last-child {
+margin-bottom: 0;
+}
+.timeline-item::before {
+content: '';
+position: absolute;
+left: -2.55rem;
+top: 1.75rem;
+width: 16px;
+height: 16px;
+border-radius: 50%;
+background: var(--primary-color);
+border: 4px solid var(--bg-body);
+}
+.timeline-date {
+display: inline-block;
+font-size: 0.8rem;
+font-weight: 700;
+color: var(--primary-color);
+background: var(--primary-light);
+padding: 0.25rem 0.75rem;
+border-radius: var(--radius-full);
+margin-bottom: 0.75rem;
+}
+.timeline-item h4 {
+font-size: 1.2rem;
+margin-bottom: 0.25rem;
+}
+.timeline-org {
+font-weight: 600;
+color: var(--text-light);
+font-size: 0.95rem;
+margin-bottom: 0.75rem;
+}
+.timeline-item p {
+color: var(--text-muted);
+font-size: 0.95rem;
+}
+/* ==========================================================================
+10. PORTFOLIO / PROJECTS SECTION
+========================================================================== */
+.filter-buttons {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 0.75rem;
+margin-bottom: 3rem;
+}
+.filter-btn {
+padding: 0.6rem 1.4rem;
+border-radius: var(--radius-full);
+border: 1px solid var(--border-color);
+background: var(--bg-card);
+color: var(--text-muted);
+font-weight: 600;
+cursor: pointer;
+transition: var(--transition);
+}
+.filter-btn.active,
+.filter-btn:hover {
+background: var(--primary-color);
+color: #ffffff;
+border-color: var(--primary-color);
+}
+.projects-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 2rem;
+}
+.project-card {
+background: var(--bg-card);
+border: 1px solid var(--border-color);
+border-radius: var(--radius-lg);
+overflow: hidden;
+box-shadow: var(--shadow-sm);
+transition: var(--transition);
+display: flex;
+flex-direction: column;
+}
+.project-card:hover {
+transform: translateY(-6px);
+box-shadow: var(--shadow-lg);
+}
+.project-thumb {
+height: 200px;
+background: linear-gradient(135deg, #1e293b, #0f172a);
+display: flex;
+align-items: center;
+justify-content: center;
+color: #ffffff;
+font-size: 3rem;
+position: relative;
+}
+.project-category-badge {
+position: absolute;
+top: 1rem;
+right: 1rem;
+background: rgba(15, 23, 42, 0.8);
+backdrop-filter: blur(4px);
+color: #ffffff;
+font-size: 0.75rem;
+font-weight: 600;
+padding: 0.3rem 0.8rem;
+border-radius: var(--radius-full);
+}
+.project-body {
+padding: 1.75rem;
+flex-grow: 1;
+display: flex;
+flex-direction: column;
+}
+.project-body h3 {
+font-size: 1.25rem;
+margin-bottom: 0.75rem;
+}
+.project-body p {
+color: var(--text-muted);
+font-size: 0.95rem;
+margin-bottom: 1.5rem;
+flex-grow: 1;
+}
+.project-footer {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding-top: 1rem;
+border-top: 1px solid var(--border-color);
+}
+.project-link {
+font-weight: 600;
+font-size: 0.9rem;
+color: var(--primary-color);
+display: inline-flex;
+align-items: center;
+gap: 0.4rem;
+cursor: pointer;
+}
+.project-link:hover {
+text-decoration: underline;
+}
+/* ==========================================================================
+11. TESTIMONIALS SECTION
+========================================================================== */
+.testimonials-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 2rem;
+}
+.testimonial-card {
+background: var(--bg-card);
+border: 1px solid var(--border-color);
+padding: 2rem;
+border-radius: var(--radius-lg);
+box-shadow: var(--shadow-sm);
+}
+.quote-icon {
+font-size: 1.75rem;
+color: var(--primary-color);
+opacity: 0.4;
+margin-bottom: 1rem;
+}
+.testimonial-text {
+color: var(--text-muted);
+font-style: italic;
+margin-bottom: 1.5rem;
+}
+.testimonial-author {
+display: flex;
+align-items: center;
+gap: 1rem;
+}
+.author-avatar {
+width: 48px;
+height: 48px;
+border-radius: 50%;
+background: var(--primary-light);
+color: var(--primary-color);
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 700;
+}
+.author-info h4 {
+font-size: 1rem;
+}
+.author-info span {
+font-size: 0.85rem;
+color: var(--text-light);
+}
+/* ==========================================================================
+12. FAQ SECTION
+========================================================================== */
+.faq-container {
+max-width: 800px;
+margin: 0 auto;
+}
+.faq-item {
+background: var(--bg-card);
+border: 1px solid var(--border-color);
+border-radius: var(--radius-md);
+margin-bottom: 1rem;
+overflow: hidden;
+}
+.faq-question {
+width: 100%;
+padding: 1.5rem;
+background: none;
+border: none;
+text-align: left;
+font-family: 'Plus Jakarta Sans', sans-serif;
+font-size: 1.1rem;
+font-weight: 700;
+color: var(--text-main);
+display: flex;
+justify-content: space-between;
+align-items: center;
+cursor: pointer;
+}
+.faq-answer {
+padding: 0 1.5rem;
+max-height: 0;
+overflow: hidden;
+color: var(--text-muted);
+transition: max-height 0.3s ease, padding 0.3s ease;
+}
+.faq-item.active .faq-answer {
+padding: 0 1.5rem 1.5rem 1.5rem;
+max-height: 300px;
+}
+.faq-item.active .faq-question i {
+transform: rotate(180deg);
+}
+/* ==========================================================================
+13. CONTACT SECTION
+========================================================================== */
+.contact-grid {
+display: grid;
+grid-template-columns: 1fr 1.5fr;
+gap: 3rem;
+}
+.contact-info-card {
+background: var(--bg-card);
+border: 1px solid var(--border-color);
+border-radius: var(--radius-lg);
+padding: 2.5rem;
+}
+.contact-method {
+display: flex;
+align-items: flex-start;
+gap: 1.25rem;
+margin-bottom: 2rem;
+}
+.contact-icon {
+width: 48px;
+height: 48px;
+border-radius: var(--radius-md);
+background: var(--primary-light);
+color: var(--primary-color);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.25rem;
+flex-shrink: 0;
+}
+.contact-form-card {
+background: var(--bg-card);
+border: 1px solid var(--border-color);
+border-radius: var(--radius-lg);
+padding: 2.5rem;
+box-shadow: var(--shadow-md);
+}
+.form-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1.5rem;
+margin-bottom: 1.5rem;
+}
+.form-group {
+margin-bottom: 1.5rem;
+}
+.form-group label {
+display: block;
+font-weight: 600;
+font-size: 0.9rem;
+margin-bottom: 0.5rem;
+}
+.form-control {
+width: 100%;
+padding: 0.875rem 1rem;
+border-radius: var(--radius-md);
+border: 1px solid var(--border-color);
+background: var(--bg-body);
+color: var(--text-main);
+font-family: inherit;
+font-size: 1rem;
+transition: var(--transition);
+}
+.form-control:focus {
+outline: none;
+border-color: var(--primary-color);
+box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+textarea.form-control {
+resize: vertical;
+min-height: 140px;
+}
+.form-feedback {
+margin-top: 1rem;
+padding: 1rem;
+border-radius: var(--radius-md);
+display: none;
+font-weight: 600;
+}
+.form-feedback.success {
+display: block;
+background: rgba(16, 185, 129, 0.15);
+color: #10b981;
+border: 1px solid #10b981;
+}
+/* ==========================================================================
+14. FOOTER
+========================================================================== */
+footer {
+background: var(--bg-alt);
+border-top: 1px solid var(--border-color);
+padding: 4rem 0 2rem 0;
+}
+.footer-grid {
+display: grid;
+grid-template-columns: 2fr 1fr 1fr 1.5fr;
+gap: 3rem;
+margin-bottom: 3rem;
+}
+.footer-brand p {
+color: var(--text-muted);
+margin-top: 1rem;
+max-width: 320px;
+}
+.footer-links h4 {
+font-size: 1.1rem;
+margin-bottom: 1.25rem;
+}
+.footer-links ul li {
+margin-bottom: 0.75rem;
+}
+.footer-links ul li a {
+color: var(--text-muted);
+}
+.footer-links ul li a:hover {
+color: var(--primary-color);
+}
+.footer-bottom {
+padding-top: 2rem;
+border-top: 1px solid var(--border-color);
+display: flex;
+justify-content: space-between;
+align-items: center;
+color: var(--text-light);
+font-size: 0.9rem;
+}
+/* ==========================================================================
+15. PROJECT DETAIL MODAL
+========================================================================== */
+.modal-overlay {
+position: fixed;
+inset: 0;
+background: rgba(15, 23, 42, 0.75);
+backdrop-filter: blur(4px);
+display: none;
+align-items: center;
+justify-content: center;
+z-index: 2000;
+padding: 1.5rem;
+}
+.modal-overlay.open {
+display: flex;
+}
+.modal-content {
+background: var(--bg-card);
+border: 1px solid var(--border-color);
+border-radius: var(--radius-lg);
+max-width: 650px;
+width: 100%;
+padding: 2.5rem;
+position: relative;
+box-shadow: var(--shadow-xl);
+}
+.modal-close {
+position: absolute;
+top: 1.25rem;
+right: 1.25rem;
+background: var(--bg-alt);
+border: 1px solid var(--border-color);
+width: 36px;
+height: 36px;
+border-radius: 50%;
+cursor: pointer;
+color: var(--text-main);
+}
+/* ==========================================================================
+16. RESPONSIVE MEDIA QUERIES
+========================================================================== */
+@media (max-width: 1024px) {
+.hero-grid,
+.about-grid,
+.contact-grid {
+grid-template-columns: 1fr;
+}
+.services-grid,
+.projects-grid,
+.testimonials-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+.footer-grid {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 768px) {
+.nav-links {
+display: none;
+position: absolute;
+top: 80px;
+left: 0;
+width: 100%;
+background: var(--bg-card);
+flex-direction: column;
+padding: 2rem;
+border-bottom: 1px solid var(--border-color);
+}
+.nav-links.active {
+display: flex;
+}
+.mobile-menu-btn {
+display: block;
+}
+.hero-title {
+font-size: 2.75rem;
+}
+.services-grid,
+.skills-container,
+.timeline-grid,
+.projects-grid,
+.testimonials-grid,
+.form-row,
+.footer-grid {
+grid-template-columns: 1fr;
+}
+.footer-bottom {
+flex-direction: column;
+gap: 1rem;
+text-align: center;
+}
+}
+
+
+Agaman Baral
+• Home
+• About
+• Expertise
+• Skills
+• Experience
+• Portfolio
+• Contact
+
+
+
+Hire Me
+
+
+
+
+
+
+Available for Consulting & Strategic Projects
+
+
+Hi, I'm Agaman Baral.
+
+Building Impactful Digital & Business Solutions.
+A dedicated professional specializing in modern web architecture, strategic problem-solving, and end-to-end project execution. Helping organizations and clients turn complex ideas into measurable results.
+ Explore My Work
+
+
+ Get In Touch
+
+
+
+Connect:
+
+
+
+
+
+
+
+Quality Driven
+100% Client Focus
+
+AB
+Agaman Baral
+
+
+
+Agaman Baral
+Lead Strategist & Developer
+Pokhara, Nepal
+
+
+
+Proven Track Record
+Delivered On Time
+
+
+
+About Me
+Driven by Precision, Innovation, and Integrity.
+I am Agaman Baral, a results-oriented professional committed to excellence across every project I undertake. With a strong foundation in modern technology, operations, and client communication, I bridge the gap between technical execution and strategic vision.
+Whether architecting scalable digital platforms, optimizing workflows, or collaborating with cross-functional teams, my focus remains consistent: delivering sustainable value that exceeds expectations.
+Full Name
+Agaman Baral
+
+
+Location
+Pokhara, Gandaki, Nepal
+
+
+Email
+contact@agamanbaral.com
+
+
+Availability
+Open to Opportunities
+
+
+35+
+Projects Completed
+
+
+98%
+Client Satisfaction
+
+
+5+
+Years of Experience
+
+
+24/7
+Dedication & Support
+
+
+What I Do
+Core Areas of Expertise
+Comprehensive professional services tailored to solve complex challenges and accelerate growth.
+
+Web & Software Development
+Designing and engineering fast, responsive, and accessible web applications built with clean, maintainable architecture.
+HTML5 / CSS3
+JavaScript
+Full-Stack
+
+
+Digital Strategy & Consulting
+Analyzing business workflows and implementing data-driven strategies to increase efficiency and digital reach.
+Analytics
+Optimization
+Growth
+
+
+UI/UX & Product Design
+Crafting intuitive user interfaces and seamless customer journeys focused on clarity, usability, and modern aesthetics.
+Wireframing
+Prototyping
+Design Systems
+
+
+Project Management
+Leading projects from initial discovery through deployment using agile methodologies, clear milestones, and transparent reporting.
+Agile
+Scrum
+Leadership
+
+
+Performance & Security Audits
+Evaluating existing digital assets for speed bottlenecks, SEO readiness, and modern security best practices.
+Core Web Vitals
+SEO
+Auditing
+
+
+Technical Advisory
+Providing ongoing technical guidance, vendor evaluation, and architecture planning for startups and growing enterprises.
+Architecture
+Cloud
+Advisory
+
+
+
+Capabilities
+Technical & Professional Skills
+A balanced combination of technical proficiency and executive leadership skills.
+ Technical Proficiencies
+Frontend Architecture (HTML, CSS, JS)
+95%
+
+
+
+
+UI/UX Design & Responsive Systems
+90%
+
+
+
+
+Backend Integration & APIs
+85%
+
+
+
+
+SEO & Web Performance Optimization
+92%
+
+
+
+
+
+ Executive & Soft Skills
+Strategic Planning & Problem Solving
+96%
+
+
+
+
+Client Communication & Stakeholder Alignment
+94%
+
+
+
+
+Agile Project Delivery
+90%
+
+
+
+
+Research & Data Analysis
+88%
+
+
+
+
+
+
+
+Background
+Experience & Education
+My professional journey, key roles, and academic foundation.
+ Professional Experience
+
+
+2023 — Present
+Senior Independent Consultant & Developer
+Agaman Baral Studio • Pokhara & Remote
+Leading end-to-end digital transformation projects, building custom web platforms, and advising clients on scalable technical strategies.
+2021 — 2023
+Lead Project & Web Specialist
+Digital Solutions Nepal
+Managed cross-functional delivery teams, improved client site performance by 45%, and standardized UI component libraries.
+2019 — 2021
+Associate Web Developer & Analyst
+TechVenture Labs
+Developed responsive client websites, conducted quality assurance audits, and collaborated directly with stakeholders on feature specifications.
+ Education & Certifications
+
+
+2018 — 2022
+Bachelor's Degree in Computer Science / IT
+Tribhuvan University / Pokhara University
+Focused on software engineering, database systems, human-computer interaction, and organizational management.
+2023
+Certified Agile Project Management
+Professional Accreditation
+Mastered iterative delivery frameworks, risk mitigation, and stakeholder communication protocols.
+2022
+Full-Stack Web Architecture Specialization
+Industry Certification
+Completed intensive coursework covering modern frontend standards, API security, and cloud deployment.
+Portfolio
+Featured Projects & Case Studies
+Filter through selected works demonstrating technical execution and problem-solving.
+All Projects
+Web Platforms
+Strategy & Analytics
+UI/UX Systems
+Web Platform
+
+
+
+Enterprise Resource Portal
+A unified dashboard and client management portal engineered for speed, role-based access, and real-time reporting.
+HTML / JS / API
+
+View Details 
+
+
+
+Strategy
+
+
+
+Regional Tourism & Hospitality Hub
+Digital booking architecture and SEO strategy for a hospitality group operating across Pokhara and Kathmandu.
+SEO / Growth
+
+View Details 
+
+
+
+UI/UX System
+
+
+
+FinTech Mobile & Web Design System
+A modular, accessible component library built to ensure visual consistency across mobile and desktop banking interfaces.
+Design System
+
+View Details 
+
+
+
+Web Platform
+
+
+
+Artisan E-Commerce Marketplace
+High-converting storefront connecting local creators with international buyers, featuring multi-currency support.
+E-Commerce
+
+View Details 
+
+
+
+Analytics
+
+
+
+Automated Executive KPI Tracker
+Consolidated disparate spreadsheet workflows into an interactive browser-based executive reporting suite.
+Data Viz
+
+View Details 
+
+
+
+UI/UX
+
+
+
+EdTech Learning Management Interface
+Student-centered course portal designed to simplify assignment tracking, video lectures, and peer collaboration.
+EdTech UX
+
+View Details 
+
+
+
+
+
+Endorsements
+What Colleagues & Clients Say
+Feedback from leaders and partners I have collaborated with.
+"Agaman brings rare clarity and ownership to every challenge. He took our vague concept and delivered a fast, polished platform ahead of schedule."
+RS
+
+Ramesh Sharma
+Managing Director, Himalayan Ventures
+
+
+"Working with Agaman Baral transformed our digital presence. His attention to detail, communication, and strategic insight set a new benchmark for our team."
+SP
+
+Sita Paudel
+Operations Lead, Summit Hospitality
+
+
+"Reliable, analytical, and deeply skilled. Agaman consistently identifies edge cases early and builds solutions that scale smoothly."
+DK
+
+David Karki
+Product Manager, NextGen Systems
+
+
+
+
+FAQ
+Frequently Asked Questions
+Answers to common questions regarding collaboration, timelines, and services.
+What types of projects does Agaman Baral take on?
+
+
+
+I work on custom website and web application development, UI/UX redesigns, digital strategy consulting, and technical performance audits for businesses, startups, and individuals.
+
+Are you available for both remote and local collaborations?
+
+
+
+Yes. Based in Pokhara, Nepal, I collaborate seamlessly with clients locally as well as international teams across different time zones using modern communication and project tracking tools.
+
+What is your typical project workflow?
+
+
+
+Every engagement begins with a discovery session to align on goals and scope, followed by wireframing/architecture planning, iterative development with regular progress updates, thorough testing, and post-launch support.
+
+How can I request a quote or schedule a consultation?
+
+
+
+Simply fill out the contact form below with a brief overview of your project goals and timeline. I respond to all inquiries within 24 business hours.
+
+
+
+Get In Touch
+Let's Build Something Great Together
+Have a project in mind, a question, or an opportunity to discuss? Send a direct message.
+Contact Information
+Reach out through any of the channels below or submit the inquiry form.
+
+
+Location
+Pokhara, Gandaki Province, Nepal
+
+
+Email Address
+contact@agamanbaral.com
+
+
+Phone / WhatsApp
++977 980-0000000
+
+
+Working Hours
+Sun – Fri: 9:00 AM – 6:00 PM (NPT)
+Your Full Name *
+Email Address *
+Subject / Inquiry Type *
+Select a topic...
+Web Development Project
+Consulting & Strategy
+Career / Employment Opportunity
+General Inquiry
+
+Project Details or Message *
+ Send Message to Agaman Baral
+Agaman Baral
+Dedicated to crafting high-performance digital experiences, thoughtful strategies, and reliable professional partnerships.
+Navigation
+• Home
+• About Me
+• Expertise
+• Portfolio
+Resources
+• Experience
+• Skills
+• Endorsements
+• FAQ
+Connect
+
+
+
+
+
+
+
+©  Agaman Baral. All Rights Reserved.
+Designed & Engineered with Precision.
+
+
+Case Study Overview
+Project Title
+Project description goes here.
+Request Similar Solution
+Close
+
+
+// 1. Set Current Year in Footer
+document.getElementById('currentYear').textContent = new Date().getFullYear();
+// 2. Dark / Light Theme Toggle
+const themeToggle = document.getElementById('themeToggle');
+const htmlEl = document.documentElement;
+const themeIcon = themeToggle.querySelector('i');
+themeToggle.addEventListener('click', () => {
+const currentTheme = htmlEl.getAttribute('data-theme');
+const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+htmlEl.setAttribute('data-theme', newTheme);
+themeIcon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+});
+// 3. Mobile Menu Toggle
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const navLinks = document.getElementById('navLinks');
+mobileMenuBtn.addEventListener('click', () => {
+navLinks.classList.toggle('active');
+});
+// Close mobile menu when a link is clicked
+document.querySelectorAll('.nav-links a').forEach(link => {
+link.addEventListener('click', () => {
+navLinks.classList.remove('active');
+});
+});
+// 4. Portfolio Category Filter
+const filterBtns = document.querySelectorAll('.filter-btn');
+const projectCards = document.querySelectorAll('.project-card');
+filterBtns.forEach(btn => {
+btn.addEventListener('click', () => {
+filterBtns.forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+const filterValue = btn.getAttribute('data-filter');
+projectCards.forEach(card => {
+if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+card.style.display = 'flex';
+} else {
+card.style.display = 'none';
+}
+});
+});
+});
+// 5. FAQ Accordion
+const faqItems = document.querySelectorAll('.faq-item');
+faqItems.forEach(item => {
+const question = item.querySelector('.faq-question');
+question.addEventListener('click', () => {
+const isActive = item.classList.contains('active');
+faqItems.forEach(i => i.classList.remove('active'));
+if (!isActive) {
+item.classList.add('active');
+}
+});
+});
+// 6. Project Modal Controls
+const projectModal = document.getElementById('projectModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalDesc = document.getElementById('modalDesc');
+const closeModalBtn = document.getElementById('closeModalBtn');
+function openModal(title, description) {
+modalTitle.textContent = title;
+modalDesc.textContent = description;
+projectModal.classList.add('open');
+}
+function closeModal() {
+projectModal.classList.remove('open');
+}
+closeModalBtn.addEventListener('click', closeModal);
+projectModal.addEventListener('click', (e) => {
+if (e.target === projectModal) closeModal();
+});
+// 7. Contact Form Submission Handler
+const contactForm = document.getElementById('contactForm');
+const formFeedback = document.getElementById('formFeedback');
+contactForm.addEventListener('submit', (e) => {
+e.preventDefault();
+const senderName = document.getElementById('name').value;
+formFeedback.className = 'form-feedback success';
+formFeedback.innerHTML = <i class="fas fa-check-circle"></i> Thank you, ${senderName}! Your message for Agaman Baral has been received.;
+contactForm.reset();
+});
+// 8. Active Navigation Link Highlight on Scroll
+const sections = document.querySelectorAll('section');
+const navItems = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+let current = '';
+sections.forEach(section => {
+const sectionTop = section.offsetTop - 120;
+if (pageYOffset >= sectionTop) {
+current = section.getAttribute('id');
+}
+});
+navItems.forEach(a => {
+a.classList.remove('active');
+if (a.getAttribute('href') === #${current}) {
+a.classList.add('active');
+}
+});
+});
+
+
+
+### How to Customize This Code:
+* **Profile Photo**: Replace the `<div class="profile-avatar-initials">AB</div>` block inside `.profile-avatar` with `<img src="your-photo.jpg" alt="Agaman Baral">`.
+* **Contact Details**: Update `contact@agamanbaral.com`, the phone number, and social links (`LinkedIn`, `GitHub`, `Twitter`) with your real profiles.
+* **Form Backend**: To make the contact form send real emails without a backend server, add an action URL from a free service like [Formspree](https://formspree.io/ "Formspree contact form") or [Web3Forms](https://web3forms.com/ "Web3Forms HTML form") to the `<form>` tag.
+
+<FollowUp>
+If you'd like me to tailor this further, let me know:
+* Your specific **profession or industry** (e.g., software engineer, business consultant, civil engineer, educator)
+* Your real **work history, education, or project titles**
+* Your preferred **color scheme**
+
+I can update all placeholder copy and sections to match your exact background.
+</FollowUp>
+
